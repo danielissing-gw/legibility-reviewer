@@ -63,12 +63,6 @@ GiveWell's reasoning to donors, researchers, and the public.
 - Where relevant, includes an assessment of the implementing organization:
   capacity, track record, monitoring systems, and any concerns.
 
-## Leverage and Funging
-
-- Leverage and funging adjustments are explained and justified, not just stated
-  as numeric inputs.
-- Reader should understand WHY the chosen adjustment is reasonable.
-
 ## Learning Agenda
 
 - Learning plan is specific: what will be measured, how, and on what timeline.
