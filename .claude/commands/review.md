@@ -18,6 +18,7 @@ Document types: external-report, internal-report, quick-writeup, slack-message
    b. Insert the annotation text at the target index using `modify_doc_text`
    c. Apply formatting (red #CC0000, italic, 9pt) to the inserted range using a second `modify_doc_text` call
 9. After all annotations are inserted, summarize what you found: number of issues by category, and the most important 2-3 items the author should address first
+10. Log an entry in `log.md` with the document title, type, key feedback given, and leave space for user reaction and lessons learned
 
 ## Important
 - Use `daniel.issing@givewell.org` as the Google Workspace email
