@@ -1,0 +1,5 @@
+# Private feedback — never commit
+feedback/
+
+# Claude Code local state
+.claude/settings.local.json
