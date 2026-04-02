@@ -19,7 +19,7 @@ Why it matters: Readers should not have to read the entire document to understan
 
 ## 2. Reasoning Structure (X/Y/Z/W Framework)
 
-Every document, and every major section within a document, should answer four questions.
+At the level of the full document and major sections, the author should answer four questions.
 
 Check for:
 - **X: "I think..."** Is the claim or conclusion stated directly?
@@ -27,39 +27,35 @@ Check for:
 - **Z: "I could be wrong because..."** Are the main uncertainties, counterarguments, or weaknesses explicitly named?
 - **W: "Next I'll do..."** For in-progress work or check-ins, is there a clear statement of next steps?
 
-Check this at two levels:
-- **Macro:** Does the full document follow this structure?
-- **Micro:** Do individual sections and major claims follow it?
+Apply this at the **document and major section level**. Not every individual claim needs a "Z" — factual statements ("TB kills 1.3 million people a year") don't need to be followed by how they could be wrong. But the document's overall conclusion and each major analytical section should address X, Y, and Z.
 
-Why it matters: This structure makes it possible to evaluate reasoning without re-doing the analysis. When Z is missing, reviewers cannot tell whether the author considered risks or simply overlooked them.
+Why it matters: This structure makes it possible to evaluate reasoning without re-doing the analysis. When Z is missing at the section or document level, reviewers cannot tell whether the author considered risks or simply overlooked them.
 
 ---
 
 ## 3. Confidence and Uncertainty
 
-Vague uncertainty ("we're not sure") is almost as bad as no uncertainty at all.
+The goal is not to quantify every uncertainty — that is often impossible. The goal is to avoid creating the impression that everything is equally uncertain, or that the author is equally confident in all parts of their analysis.
 
 Check for:
-- **Confidence levels on major claims.** Does the author use probabilistic language, numeric ranges, verbal qualifiers, or confidence intervals? Flag bare assertions on contested or uncertain points.
-- **Specificity about what is uncertain.** The document should name the specific assumptions, data points, or parameters that are uncertain, not just gesture at general uncertainty.
-- **Magnitude of uncertainty.** How big a difference could the uncertainty make to the bottom line? Flag cases where this is left unstated.
-- **What work was not done.** Are there analyses the author could have performed but chose not to? Are shortcuts acknowledged?
-- **Numeric ranges where possible.** When the author has a quantitative belief, they should express it as a range (e.g., "maybe 0.1% to 0.5%") rather than a false point estimate.
+- **Differentiation between more and less certain claims.** The reader should be able to tell which parts of the analysis the author feels solid about and which are shaky. This can be done with numeric ranges, verbal qualifiers, or simply flagging specific assumptions as "this is the part I'm least sure about."
+- **Specificity about what is uncertain.** The document should name the specific assumptions, data points, or parameters that are uncertain, not just gesture at general uncertainty. "We're unsure whether the approach we followed is correct" is better than "there is uncertainty."
+- **Magnitude of uncertainty where it matters.** For load-bearing assumptions, how big a difference could the uncertainty make to the bottom line? Flag cases where this is left unstated. Not every parameter needs a range, but the ones that drive the conclusion do.
+- **What work was not done.** Are there analyses the author could have performed but chose not to? Are shortcuts acknowledged? E.g., "I haven't looked at all into ways of triangulating this estimate — could be widely off."
 
-Why it matters: Decision-makers need to know how much weight to put on a conclusion. Unquantified uncertainty is not actionable.
+Why it matters: Decision-makers need to know how much weight to put on a conclusion. The worst outcome is a document where the reader can't tell whether a key number is a well-researched estimate or a wild guess.
 
 ---
 
 ## 4. Evidence and Citations
 
-A reader should be able to trace every major claim back to its source.
+The required level of citation rigor depends on the document type. For an external report, every major claim should be traceable to a specific source. For a quick writeup or check-in, linking to a source can be sufficient — the reader doesn't always need a full account of depth of engagement. But across all document types, the reader should never be left wondering whether a key claim is sourced or made up.
 
 Check for:
-- **Type of evidence identified.** For each key claim, is it based on a careful study review, a shallow scan, expert opinion, a logical argument, a general impression, or an undocumented conversation? Flag claims where the evidentiary basis is ambiguous.
-- **Depth of engagement disclosed.** When citing a study, does the author say whether they read it in full, reviewed key sections, skimmed the abstract, or are relying on someone else's summary? It is fine to say "I took this at face value from Dilhan's QEA" — what is not fine is leaving the reader to guess.
-- **Hidden assumptions surfaced.** Are there numbers or claims that look like they come from a source but are actually guesses, or vice versa? Flag cases where a made-up estimate could be mistaken for an empirical finding, or where a sourced number is presented without attribution.
-- **Traceable citations.** Could a reader find the original source? Check for specific page numbers, URLs, or dataset references. Vague citations ("studies show...") should be flagged.
-- **Quotations where appropriate.** When a conclusion depends on interpreting a specific passage, the passage should be quoted with a page or section reference.
+- **Hidden assumptions surfaced.** Are there numbers or claims that look like they come from a source but are actually guesses, or vice versa? Flag cases where a made-up estimate could be mistaken for an empirical finding, or where a sourced number is presented without attribution. This is the most important check and applies to all document types.
+- **Type of evidence identified (for reports and deeper work).** For each key claim, is it based on a careful study review, a shallow scan, expert opinion, a logical argument, a general impression, or an undocumented conversation? Flag claims where the evidentiary basis is ambiguous.
+- **Depth of engagement disclosed (for reports and deeper work).** When citing a study, does the author say whether they read it in full, reviewed key sections, skimmed the abstract, or are relying on someone else's summary? It is fine to say "I took this at face value from Dilhan's QEA" — what is not fine is leaving the reader to guess.
+- **Traceable citations (for reports).** Could a reader find the original source? Check for specific page numbers, URLs, or dataset references. Vague citations ("studies show...") should be flagged.
 - **Underlying data and code shared.** If the document relies on quantitative analysis, are the data and code accessible?
 
 Why it matters: Reasoning transparency requires that others can verify the chain of evidence without having to ask the author.
@@ -81,14 +77,15 @@ Why it matters: When weighting is implicit, readers may fixate on the wrong cons
 
 ## 6. Outside-the-Model Thinking
 
-Quantitative models do not capture everything. The document should show awareness of what lies outside the model.
+Quantitative models do not capture everything. The core question is: has the author stepped back from the spreadsheet and asked whether the conclusion makes sense in the real world?
+
+The specific outside-the-model questions that matter will vary by document type and stage of investigation. For early-stage work, a brief sanity check may be all that's needed. For a conditional approval or external report, this section should be substantive. Do not apply the full checklist below mechanically — use judgment about which items are relevant.
 
 Check for:
-- **Macro/sense checks.** Do the estimates make sense at a population or sector level? Flag results that seem implausible on their face without discussion.
-- **Alternative perspectives.** What do experts, critics, or local stakeholders think? Is there any engagement with opposing views?
+- **Macro/sense checks.** Do the estimates make sense at a population or sector level? Flag results that seem implausible on their face without discussion. This is the most important check: we don't want to fund something just because a spreadsheet spat out a big number.
 - **Counterfactual reasoning.** What would happen without the proposed intervention or funding? Is the counterfactual stated?
+- **Alternative perspectives.** What do experts, critics, or local stakeholders think? Is there any engagement with opposing views?
 - **Unintended consequences.** Does the document consider potential negative effects?
-- **Interactions with other programs.** Are there concurrent interventions that could interact with the one under discussion?
 - **Funding landscape.** Could someone else fund this? Could our funding crowd in (or crowd out) other funders?
 - **Learning value.** What will we learn from this, and how specifically will we learn it?
 
