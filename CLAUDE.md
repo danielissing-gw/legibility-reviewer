@@ -62,11 +62,12 @@ legibility-reviewer/
     slack-message.md
   feedback/                 # PRIVATE — .gitignore'd, never committed
     themes.md               # Personal feedback themes from performance reviews
-  examples/
-    patterns.md             # Patterns learned from past reviewed documents
+  examples/                 # PRIVATE — .gitignore'd, never committed
+    <doc-name>.md           # Reviewer comments from specific past documents
   .claude/
     commands/
       review.md             # The /review slash command
+      personalize.md        # The /personalize slash command
 ```
 
 ## Privacy
@@ -75,18 +76,17 @@ legibility-reviewer/
 - Never commit, display, or reference the contents of `feedback/` in outputs visible to others
 - When this project is shared, each user adds their own `feedback/themes.md` locally
 
-## Learning from Past Documents
+## Personalization
 
-To build the pattern library, the user can provide Google Doc IDs of previously reviewed documents. The workflow:
+Users can train the reviewer on their personal feedback and past work using `/personalize <folder_url>`. This creates:
+- `feedback/themes.md` — recurring legibility themes from performance reviews and feedback
+- `examples/<doc-name>.md` — actual reviewer comments from past work products
 
-1. Read doc content with `get_doc_content`
-2. Read all comments (including resolved) with `read_document_comments`
-3. For each comment, identify: what passage was flagged, what the reviewer said, and what category of feedback it represents
-4. Distill recurring patterns into `examples/patterns.md`
+Both directories are gitignored. See `.claude/commands/personalize.md` for details.
 
 ## Google Workspace MCP Usage
 
-- Always use `daniel.issing@givewell.org` as the user email
+- Identify the user's Google Workspace email from their global CLAUDE.md. If not found, ask.
 - Extract document IDs from Google Docs URLs (the string between `/d/` and `/edit`)
 - Use `inspect_doc_structure` with `detailed=true` to get character indices before inserting annotations
 - Comments via `create_document_comment` are document-level only (no anchoring) — use inline annotations instead

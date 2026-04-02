@@ -23,7 +23,7 @@ Document types: external-report, internal-report, quick-writeup, slack-message
 10. Log an entry in `log.md` with the document title, type, key feedback given, and leave space for user reaction and lessons learned
 
 ## Important
-- Use `daniel.issing@givewell.org` as the Google Workspace email
+- Identify the user's Google Workspace email. Check the user's global CLAUDE.md for an email address. If not found, ask the user before proceeding.
 - Do not modify the original document text — only insert `[REVIEW: ...]` annotations
 - Keep each annotation concise (1-3 sentences)
 - Be constructive, not nitpicky — focus on things that would genuinely help a reader understand the author's reasoning
