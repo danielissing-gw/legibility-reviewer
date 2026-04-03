@@ -13,6 +13,13 @@ GiveWell's reasoning to donors, researchers, and the public.
 
 - All claims made in the summary must be reiterated and supported with sources in
   the body of the report.
+- **Summary must accurately represent the strength of evidence in the body.** This
+  is one of the most important checks for external reports. If the body reveals that
+  the effect is not statistically significant, that the evidence base is a handful of
+  unpublished studies, or that the RCTs don't directly test the program being funded,
+  the summary must say so. A confident summary built on weak evidence is misleading
+  and is a major legibility failure. Read the body first, then check whether the
+  summary would give a reader the same impression of evidence strength.
 - Summary should include links that point readers to the relevant detailed sections
   (more links is better here -- readers should be able to drill into any claim).
 
@@ -44,6 +51,18 @@ GiveWell's reasoning to donors, researchers, and the public.
 
 - Includes both model factors (parameters that could be off, structural assumptions)
   AND non-model factors (implementation risk, political context, generalizability).
+
+## Evidence Applicability
+
+- Does the evidence cited actually test the specific program being funded? If the
+  RCTs studied a different intervention, a different population, or a different
+  delivery model, this must be stated clearly — not buried in a technical section.
+- Are the studies published and peer-reviewed? If the evidence base rests on
+  unpublished or working papers, flag this prominently. The summary should not
+  present conclusions as if backed by established literature when the underlying
+  studies haven't been through peer review.
+- Is the effect statistically significant? If not, this should be stated in the
+  summary, not buried in a methods section.
 
 ## Source Traceability
 

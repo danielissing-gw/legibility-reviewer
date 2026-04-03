@@ -24,11 +24,13 @@ All review annotations are inserted inline using `modify_doc_text` with this for
 
 - **Text**: ` [REVIEW: <feedback>]` (note the leading space to separate from preceding text)
 - **Styling**: red (#CC0000), italic, 9pt font
-- **Placement**: Inserted immediately after the passage being flagged
+- **Placement**: Inserted immediately after the specific sentence or phrase being flagged — NOT at the paragraph end
 
 Because the MCP requires two calls per annotation (insert text, then format), always:
-1. Insert annotations from **bottom to top** (highest index first) so earlier insertions don't shift later indices
-2. Track the character count of each insertion to calculate the correct formatting range: `end_index = start_index + character_count`
+1. **Find the exact passage first.** Use the document text from `get_doc_content` to locate the specific sentence/phrase being critiqued. Cross-reference with structural indices from `inspect_doc_structure` to determine the precise character index. Do NOT default to paragraph-end indices.
+2. If you cannot confidently determine the exact index, place the annotation at the START of the paragraph and quote the target text in the comment.
+3. Insert annotations from **bottom to top** (highest index first) so earlier insertions don't shift later indices
+4. Track the character count of each insertion to calculate the correct formatting range: `end_index = start_index + character_count`
 
 ### Cleanup
 
