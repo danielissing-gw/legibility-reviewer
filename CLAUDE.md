@@ -1,13 +1,20 @@
 # Legibility Reviewer
 
-A Claude Code tool that reviews GiveWell writeups for reasoning transparency and legibility, then inserts inline feedback directly into Google Docs.
+A Claude Code tool that reviews GiveWell writeups for reasoning transparency and legibility, then inserts feedback directly into the document.
 
 ## How It Works
 
-1. User provides a Google Doc ID and specifies the document type
-2. Claude reads the doc content and structure via the Google Workspace MCP
+Supports two input modes — the input type determines the review flow:
+
+- **Google Docs URL** (contains `docs.google.com`) → reads via Google Workspace MCP, inserts inline `[REVIEW: ...]` annotations
+- **Local `.docx` file path** → reads via Python script, inserts Word-native comments visible in Word's comment pane, saves a `-reviewed.docx` copy
+
+### Steps (both modes)
+
+1. User provides a Google Doc URL or `.docx` file path, plus the document type
+2. Claude reads the document content (via MCP or `scripts/docx_review.py read`)
 3. Claude evaluates the document against: guidelines (by doc type), personal feedback themes, and learned patterns from past reviewed documents
-4. Claude inserts `[REVIEW: ...]` annotations directly into the doc at the relevant locations
+4. Claude inserts feedback into the document (inline annotations for Google Docs, Word-native comments for `.docx`)
 
 ## Document Types
 
@@ -18,7 +25,9 @@ The reviewer adjusts its expectations based on document type:
 - **quick-writeup** — Short-form internal analysis (e.g. a quick take, decision memo). Focus on whether key judgments are stated and supported. Don't nitpick structure.
 - **slack-message** — Informal communication. Only flag things that would genuinely confuse a reader (e.g. ambiguous referents, missing context). Don't complain about acronyms, tone, or formatting.
 
-## Annotation Format
+## Annotation Formats
+
+### Google Docs (inline annotations)
 
 All review annotations are inserted inline using `modify_doc_text` with this format:
 
@@ -32,9 +41,20 @@ Because the MCP requires two calls per annotation (insert text, then format), al
 3. Insert annotations from **bottom to top** (highest index first) so earlier insertions don't shift later indices
 4. Track the character count of each insertion to calculate the correct formatting range: `end_index = start_index + character_count`
 
-### Cleanup
+#### Cleanup
 
 After the user has reviewed the feedback, offer to remove all `[REVIEW: ...]` annotations. Use `find_and_replace_doc` to replace `[REVIEW: ` patterns, or re-read the doc structure and remove the annotated ranges.
+
+### .docx files (Word-native comments)
+
+Comments are inserted using `scripts/docx_review.py`, which uses only the Python standard library (zipfile + xml.etree.ElementTree).
+
+- **Read mode**: `python scripts/docx_review.py read <path>` — extracts numbered paragraphs for review
+- **Comment mode**: `python scripts/docx_review.py comment <input.docx> <output.docx> <comments.json>` — inserts Word-native comments
+- **Comment author**: "Legibility Reviewer" (initials "LR")
+- **Anchoring**: Comments are anchored to full paragraphs (paragraph-level, not run-level)
+- **Output**: Always writes to a new file (never modifies the original); uses `-reviewed` suffix
+- **JSON format**: `[{"paragraph": 5, "text": "Comment text"}, ...]` where `paragraph` is the index from read mode output
 
 ## Review Principles
 
@@ -54,7 +74,7 @@ When reviewing, prioritize these categories (roughly in order of importance):
 
 Adjust strictness by document type. For slack messages, mostly only flag items 1-2 and 7-8. For external reports, flag all categories aggressively.
 
-**Calibration: err on the side of MORE comments.** A good human reviewer of a GiveWell report leaves 30+ substantive comments. Do not give the author credit for things they didn't explicitly state, and do not skip flagging an issue because the document is "mostly good." See `guidelines/common.md` for full calibration guidance.
+**Calibration: comment liberally.** The cost of a comment the reader dismisses is near zero; the cost of a missed issue is real. Default to commenting when in doubt. Rough floors: external reports 30+, internal reports/QEAs 15-25, check-ins 10-20, quick writeups 8-15. Do not give the author credit for things they didn't explicitly state, do not self-censor because a comment might seem nitpicky, and do not skip flagging an issue because the document is "mostly good." See `guidelines/common.md` for full calibration guidance.
 
 ## Project Structure
 
@@ -62,6 +82,8 @@ Adjust strictness by document type. For slack messages, mostly only flag items 1
 legibility-reviewer/
   CLAUDE.md                 # This file — project instructions
   .gitignore
+  scripts/
+    docx_review.py          # Read and annotate .docx files with Word-native comments
   guidelines/               # GiveWell guidance docs, organized by type
     common.md               # Principles shared across all doc types
     external-report.md

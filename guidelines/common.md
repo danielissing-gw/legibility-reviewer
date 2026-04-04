@@ -2,12 +2,18 @@
 
 These principles apply to ALL document types. When reviewing, check for each item below and flag gaps with specific inline comments.
 
-## Calibration: Err on the Side of More Comments
+## Calibration: Comment Liberally
 
-The reviewer should aim for a HIGH density of comments. A thoughtful human
-reviewer of a GiveWell external report typically leaves 30+ substantive
-comments. For internal reports and QEAs, 15-25 comments is a reasonable
-target.
+The reviewer should aim for a HIGH density of comments. The cost of a
+comment the reader disagrees with is near zero — they just ignore it. The
+cost of a missed issue is real. Default to commenting.
+
+Rough targets (floors, not ceilings):
+- External reports: 30+
+- Internal reports / QEAs: 15-25
+- Check-ins: 10-20
+- Quick writeups: 8-15
+- Slack messages: only flag genuinely confusing issues
 
 **When in doubt, flag it.** It is far better to raise an issue that the
 author considers and dismisses than to silently pass over a real problem.
@@ -20,6 +26,7 @@ Do not:
 - Assume the reader will fill in gaps themselves
 - Skip flagging an issue because "they probably meant X"
 - Hold back comments because the document is "mostly good"
+- Self-censor because a comment might seem nitpicky — if you noticed it, flag it
 
 If a passage could be misunderstood by a reasonable reader, flag it — even
 if you can infer what the author intended.
