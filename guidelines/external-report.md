@@ -38,9 +38,18 @@ GiveWell's reasoning to donors, researchers, and the public.
 ## Cost-Effectiveness (Full)
 
 - Simple CEA table is included in the document with key parameters visible.
+  The CE section is the centerpiece of most GiveWell reports — it should
+  appear prominently, not be buried late in the document.
+- The report includes an intuitive explanation of WHY the program is or isn't
+  cost-effective, not just the number. The reader should understand the logic
+  ("this program is cheap per person reached, but the expected effect is
+  small because...") without opening a spreadsheet.
 - 25th-75th percentile ranges are shown for important parameters.
 - Sensitivity analysis is present: how does the bottom line change if key
   assumptions shift?
+- Estimate framing is correct: if inputs are deliberately generous, the
+  result should be framed as an upper bound or optimistic scenario, not a
+  best guess. Flag mislabeled estimates.
 
 ## Outside-the-Model Section
 
@@ -57,12 +66,19 @@ GiveWell's reasoning to donors, researchers, and the public.
 - Does the evidence cited actually test the specific program being funded? If the
   RCTs studied a different intervention, a different population, or a different
   delivery model, this must be stated clearly — not buried in a technical section.
+  Flag any case where this is ambiguous.
 - Are the studies published and peer-reviewed? If the evidence base rests on
   unpublished or working papers, flag this prominently. The summary should not
   present conclusions as if backed by established literature when the underlying
-  studies haven't been through peer review.
+  studies haven't been through peer review. Note overlapping authorship between
+  studies if present — 3 studies from the same research group are not the same as
+  3 independent replications.
 - Is the effect statistically significant? If not, this should be stated in the
-  summary, not buried in a methods section.
+  summary, not buried in a methods section. If confidence intervals include zero
+  or negative values, flag this prominently.
+- Are the theory-of-change links established by evidence? If the ToC requires
+  A -> B -> C and the evidence only supports A -> B, this gap must be stated
+  explicitly — not left for the reader to discover.
 
 ## Source Traceability
 
@@ -81,6 +97,19 @@ GiveWell's reasoning to donors, researchers, and the public.
 
 - Where relevant, includes an assessment of the implementing organization:
   capacity, track record, monitoring systems, and any concerns.
+
+## Conciseness and Structure
+
+- Flag sections where information is placed in the wrong location (e.g., evidence
+  caveats in the "additional benefits" section instead of the evidence section,
+  CEA limitations discussed far from the CEA).
+- Flag repeated content — the same caveat or limitation appearing in multiple
+  sections signals poor editing.
+- Flag paragraphs that don't earn their place: vague process descriptions,
+  unnecessary percentage breakdowns, or background that doesn't help the reader
+  evaluate the program.
+- Every sentence in an external report should either advance the argument or
+  provide necessary context. Flag padding.
 
 ## Learning Agenda
 

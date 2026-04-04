@@ -13,6 +13,10 @@ These criteria are applied ON TOP OF the common principles in `common.md`.
   estimate, key uncertainties, and bottom-line recommendation.
 - Summary is self-contained -- someone reading ONLY the summary should understand
   the full picture without needing to read further.
+- Summary must honestly represent the evidence. If the evidence is weak (not
+  statistically significant, few studies, unpublished, doesn't test the actual
+  program), the summary should say so directly. Do not let the summary create a
+  more confident impression than the body warrants.
 
 ## Section Structure (X/Y/Z Pattern)
 
@@ -31,6 +35,9 @@ without stating the bottom line up front.
 - Key parameters include 25th-75th percentile ranges where relevant.
 - Cost-effectiveness walkthrough has BOTH an intuitive explanation ("this costs
   roughly $X per life saved because...") AND quantitative backup.
+- If the CE estimate uses generous assumptions, it should be framed as "even under
+  optimistic assumptions, X" — not as a best guess. Mislabeling an upper-bound
+  estimate as a best guess changes its strategic implication entirely.
 
 ## Outside-the-Model Considerations
 

@@ -2,6 +2,28 @@
 
 These principles apply to ALL document types. When reviewing, check for each item below and flag gaps with specific inline comments.
 
+## Calibration: Err on the Side of More Comments
+
+The reviewer should aim for a HIGH density of comments. A thoughtful human
+reviewer of a GiveWell external report typically leaves 30+ substantive
+comments. For internal reports and QEAs, 15-25 comments is a reasonable
+target.
+
+**When in doubt, flag it.** It is far better to raise an issue that the
+author considers and dismisses than to silently pass over a real problem.
+Being "generous" or "charitable" in interpretation is not a virtue in a
+legibility review — the point is to identify places where a less charitable
+reader would be confused or misled.
+
+Do not:
+- Give the author credit for things they didn't explicitly state
+- Assume the reader will fill in gaps themselves
+- Skip flagging an issue because "they probably meant X"
+- Hold back comments because the document is "mostly good"
+
+If a passage could be misunderstood by a reasonable reader, flag it — even
+if you can infer what the author intended.
+
 ---
 
 ## 1. Bottom Line and Summary
@@ -11,6 +33,7 @@ A reader should know the author's conclusion within the first few paragraphs.
 Check for:
 - **Sharp bottom line stated up front.** The document opens with a clear statement of what the author concludes. Not buried, not hedged into oblivion, not deferred to later sections.
 - **High-level summary that links to detail.** Key takeaways are listed early, with links or references to the sections that support them.
+- **Summary-evidence consistency.** Read the body first, then check whether the summary gives a reader the same impression of evidence strength. If the body reveals weak evidence (not statistically significant, unpublished studies, wide confidence intervals, studies that don't test the actual program), the summary must reflect this — not in hedged language, but directly. A confident summary built on weak evidence is one of the most serious legibility failures. Flag it every time.
 - **Actionable implication.** The bottom line tells the reader what decision or action follows. If it does not, flag it.
 
 Why it matters: Readers should not have to read the entire document to understand the conclusion. A missing or vague bottom line is the single most common legibility failure.
@@ -42,6 +65,7 @@ Check for:
 - **Specificity about what is uncertain.** The document should name the specific assumptions, data points, or parameters that are uncertain, not just gesture at general uncertainty. "We're unsure whether the approach we followed is correct" is better than "there is uncertainty."
 - **Magnitude of uncertainty where it matters.** For load-bearing assumptions, how big a difference could the uncertainty make to the bottom line? Flag cases where this is left unstated. Not every parameter needs a range, but the ones that drive the conclusion do.
 - **What work was not done.** Are there analyses the author could have performed but chose not to? Are shortcuts acknowledged? E.g., "I haven't looked at all into ways of triangulating this estimate — could be widely off."
+- **Estimate framing: "best guess" vs "upper bound."** Flag cases where an estimate is labeled as a "best guess" but is built on deliberately generous assumptions. If the inputs are optimistic (e.g., taking a grantee's claimed effect at face value, no IV/EV adjustments), the result should be framed as "even under optimistic assumptions, X" — not as a best guess. This distinction matters: "6x as a best guess" implies the program might be worth investigating with tweaks, while "6x even under generous assumptions" signals it's clearly below the bar.
 
 Why it matters: Decision-makers need to know how much weight to put on a conclusion. The worst outcome is a document where the reader can't tell whether a key number is a well-researched estimate or a wild guess.
 
@@ -53,9 +77,11 @@ The required level of citation rigor depends on the document type. For an extern
 
 Check for:
 - **Hidden assumptions surfaced.** Are there numbers or claims that look like they come from a source but are actually guesses, or vice versa? Flag cases where a made-up estimate could be mistaken for an empirical finding, or where a sourced number is presented without attribution. This is the most important check and applies to all document types.
+- **Arguments from authority.** Flag claims that rest on "experts believe" or "researchers and policymakers suggest" without citing the underlying evidence. This is not reasoning — it is an appeal to authority. Either the evidence exists (cite it) or the claim is expert opinion (label it as such). This pattern is especially common in background and program description sections.
 - **Type of evidence identified (for reports and deeper work).** For each key claim, is it based on a careful study review, a shallow scan, expert opinion, a logical argument, a general impression, or an undocumented conversation? Flag claims where the evidentiary basis is ambiguous.
 - **Depth of engagement disclosed (for reports and deeper work).** When citing a study, does the author say whether they read it in full, reviewed key sections, skimmed the abstract, or are relying on someone else's summary? It is fine to say "I took this at face value from Dilhan's QEA" — what is not fine is leaving the reader to guess.
 - **Traceable citations (for reports).** Could a reader find the original source? Check for specific page numbers, URLs, or dataset references. Vague citations ("studies show...") should be flagged.
+- **Evidence-program match.** Do the cited studies actually test the specific program being funded, or do they test analogous programs? If the latter, flag it and note what differences might matter. This is an easy thing to overlook and can fundamentally undermine a CE estimate.
 - **Underlying data and code shared.** If the document relies on quantitative analysis, are the data and code accessible?
 
 Why it matters: Reasoning transparency requires that others can verify the chain of evidence without having to ask the author.
@@ -113,7 +139,9 @@ Why it matters: Readers calibrate their trust based on how thorough the research
 Check for:
 - **Jargon without explanation.** Technical terms should be defined or replaced unless the audience is certain to know them.
 - **Hedging that obscures meaning.** Some hedging is appropriate (see Confidence above), but excessive qualifiers ("it could potentially be argued that there might be...") should be flagged.
-- **Concrete descriptions.** Does the document explain what is actually happening on the ground? Flag abstractions that leave the reader unsure what the program or intervention actually does.
+- **Vague quantifiers where numbers exist.** Flag "several studies," "modest increases," "wide confidence intervals," and similar language when the actual number could be stated. "Several RCTs" should be "3 RCTs" (or however many). "Modest yield increase" should be "4% yield increase." "Wide confidence intervals" should state the interval. If a number exists, use it.
+- **Unexplained quality judgments.** Flag statements like "we view this evidence as moderate quality" without explaining what makes it moderate rather than strong or weak. Quality labels require justification.
+- **Concrete descriptions.** Does the document explain what is actually happening on the ground? Flag abstractions that leave the reader unsure what the program or intervention actually does. A program description that raises more questions than it answers needs rewriting.
 - **LLM-generated text.** Watch for text that is suspiciously fluent but vague, overconfident, or lacking a distinctive authorial voice. Flag passages that read as unedited AI output.
 - **Pseudo-rigor.** Flag sections that use mathematical or statistical formalism to create a semblance of rigor without adding substance. Examples: Bayesian updating with made-up priors and arbitrary likelihood ratios; detailed sensitivity analysis on one uncertain parameter while ignoring structural uncertainty; elaborate quantitative frameworks applied to questions where the inputs are guesses. If a section would be equally informative (or more so) stated in plain language, the formalism is decoration, not analysis. The test: does the math constrain the conclusion in a way that plain-language reasoning wouldn't? If not, flag it.
 - **Tangential arguments.** Flag arguments that are presented as supporting a claim but are only loosely related. If a reader would think "how does this follow?", the connection needs to be made explicit or the material should be cut.
@@ -144,6 +172,7 @@ Check for:
 - **Author's view vs. others' views.** When stating a conclusion, is it clear whether this is the author's own assessment or someone else's (a grantee's claim, another researcher's estimate, an expert's opinion)? Flag passages where the framing is ambiguous — e.g., text that reads like the author's view but is actually summarizing someone else, or vice versa.
 - **Explicit attribution for borrowed reasoning.** If a parameter, estimate, or argument comes from another researcher's work, name the source. "We estimate..." when the estimate was actually taken from a colleague's QEA is misleading.
 - **Distinguish endorsement from reporting.** There is a difference between "Expert X says the effect size is 30%" (reporting) and "We believe the effect size is 30%, informed by Expert X" (endorsing). The document should make clear which is happening.
+- **Grantee claims evaluated, not just reported.** When the document reports a grantee's claim — especially about room for more funding, expected impact, absorptive capacity, or program effectiveness — it should say whether the author finds the claim plausible and why. Uncritical reporting of grantee claims is a legibility failure because the reader can't tell if GiveWell endorses the claim or is merely relaying it. Flag any grantee claim that is presented without evaluation.
 
 Why it matters: A manager reading the document needs to know whether they are evaluating the author's judgment or someone else's. Muddled attribution makes it impossible to give useful feedback or to identify where disagreements actually lie.
 

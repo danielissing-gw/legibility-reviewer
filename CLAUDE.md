@@ -42,13 +42,19 @@ When reviewing, prioritize these categories (roughly in order of importance):
 
 1. **Unstated reasoning** — Are key judgments explained, or does the reader have to guess why the author reached a conclusion?
 2. **Unsupported claims** — Are important empirical claims sourced, or at least flagged as uncertain?
-3. **Confidence calibration** — Does the author distinguish between things they're confident about vs. guessing about? Are uncertainty ranges stated where relevant?
-4. **Placeholders and gaps** — Are there unfilled placeholders, TODO markers, or sections that promise content but don't deliver?
-5. **Leaps in logic** — Are there places where the argument skips steps that a reader would need to follow along?
-6. **Ambiguous referents** — Are there vague references ("this", "the approach", "these estimates") where a reader might not know what's being referred to?
-7. **Missing context** — Would a reader need background that isn't provided or linked?
+3. **Summary-evidence mismatch** — Does the summary accurately reflect the strength of evidence in the body? A confident summary on weak evidence is one of the most serious failures.
+4. **Confidence calibration** — Does the author distinguish between things they're confident about vs. guessing about? Are uncertainty ranges stated where relevant? Are estimates framed correctly (best guess vs. upper bound)?
+5. **Vague language standing in for specifics** — Are there vague quantifiers ("several studies", "modest effect", "moderate quality") where specific numbers exist? Are there arguments from authority ("experts believe") instead of actual evidence?
+6. **Grantee claims reported without evaluation** — When the document reports what a grantee says, does the author state whether they find it plausible?
+7. **Placeholders and gaps** — Are there unfilled placeholders, TODO markers, or sections that promise content but don't deliver?
+8. **Leaps in logic** — Are there places where the argument skips steps that a reader would need to follow along? Are theory-of-change links assumed rather than established?
+9. **Ambiguous referents** — Are there vague references ("this", "the approach", "these estimates") where a reader might not know what's being referred to?
+10. **Missing context** — Would a reader need background that isn't provided or linked?
+11. **Structural problems** — Is information placed where the reader needs it? Are there repeated points, misplaced caveats, or unnecessary detail?
 
-Adjust strictness by document type. For slack messages, mostly only flag items 1-4. For external reports, flag all categories.
+Adjust strictness by document type. For slack messages, mostly only flag items 1-2 and 7-8. For external reports, flag all categories aggressively.
+
+**Calibration: err on the side of MORE comments.** A good human reviewer of a GiveWell report leaves 30+ substantive comments. Do not give the author credit for things they didn't explicitly state, and do not skip flagging an issue because the document is "mostly good." See `guidelines/common.md` for full calibration guidance.
 
 ## Project Structure
 
