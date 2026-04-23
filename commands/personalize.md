@@ -22,16 +22,16 @@ The folder should contain any combination of:
 6. Process feedback documents:
    - Extract recurring themes about legibility and reasoning transparency
    - Distill into concrete DO/DON'T examples where possible
-   - Write (or update) `feedback/themes.md`
+   - Write (or update) `~/.claude/skills/legibility-reviewer/feedback/themes.md`
 7. Process work products:
    - For each document, extract comments from reviewers that relate to legibility, reasoning transparency, evidence assessment, structure, or clarity
    - Skip comments that are purely substantive (about the content/decision, not about how it's communicated)
-   - Map each relevant comment to a theme (from `guidelines/common.md` or `feedback/themes.md`)
-   - Write one file per document to `examples/<document-name-slug>.md`
+   - Map each relevant comment to a theme (from `~/.claude/skills/legibility-reviewer/guidelines/common.md` or `~/.claude/skills/legibility-reviewer/feedback/themes.md`)
+   - Write one file per document to `~/.claude/skills/legibility-reviewer/examples/<document-name-slug>.md`
 8. Summarize what was created: number of themes extracted, number of example files, total reviewer comments captured
 
 ## Important
 - Feedback and examples are personal — they stay in gitignored directories (`feedback/`, `examples/`)
-- When updating `feedback/themes.md`, preserve any existing themes the user has already curated. Add new themes or enrich existing ones, but don't overwrite manual edits without asking.
+- When updating `~/.claude/skills/legibility-reviewer/feedback/themes.md`, preserve any existing themes the user has already curated. Add new themes or enrich existing ones, but don't overwrite manual edits without asking.
 - For work products, only extract comments relevant to legibility and reasoning transparency. Ignore comments about substantive disagreements, typos, or formatting.
 - Each example file should include: document title, document ID, date, reviewer name, verbatim comment, theme mapping, type (positive/negative/suggestion), and a short lesson.

@@ -1,10 +1,10 @@
 # Legibility Reviewer
 
-A Claude Code skill that reviews your writeups for reasoning transparency and legibility, then inserts inline feedback directly into Google Docs.
+A Claude Code skill that reviews your writeups for reasoning transparency and legibility, then inserts inline feedback directly into Google Docs or .docx files.
 
 Built for [GiveWell](https://www.givewell.org/) research workflows, but the principles apply to any analytical writing where you want a reader to be able to follow and evaluate your reasoning.
 
-## Quick Start
+## Installation
 
 ### Prerequisites
 
@@ -12,10 +12,26 @@ Built for [GiveWell](https://www.givewell.org/) research workflows, but the prin
 - [Hardened Google Workspace MCP](https://github.com/c0webster/hardened-google-workspace-mcp) configured and authenticated
 - Your Google Workspace email in your global `~/.claude/CLAUDE.md` (e.g., `Email: you@org.com`)
 
-### Usage
+### Setup
+
+```bash
+git clone <repo-url> ~/.claude/skills/legibility-reviewer
+cd ~/.claude/skills/legibility-reviewer
+./install.sh
+```
+
+This installs:
+- `/review` as a skill (via `~/.claude/skills/legibility-reviewer/SKILL.md`)
+- `/personalize` as a global command (copied to `~/.claude/commands/personalize.md`)
+
+Both commands work from any directory.
+
+## Usage
+
+### /review
 
 ```
-/review <google_doc_url> <document_type>
+/review <google_doc_url_or_docx_path> <document_type>
 ```
 
 **Document types:**
@@ -27,7 +43,22 @@ Built for [GiveWell](https://www.givewell.org/) research workflows, but the prin
 | `quick-writeup` | Short takes, decision memos, check-ins | Moderate — key judgments stated and supported; don't nitpick structure |
 | `slack-message` | Slack posts, informal updates | Light — only flag things that would genuinely confuse a reader |
 
-The reviewer reads your document, evaluates it against guidelines for that document type, and inserts `[REVIEW: ...]` annotations inline — formatted in red so they're easy to spot and remove.
+**Google Docs:** The reviewer reads your document, evaluates it against guidelines for that document type, and inserts `[REVIEW: ...]` annotations inline — formatted in red so they're easy to spot and remove.
+
+**.docx files:** The reviewer reads your document and inserts Word-native comments visible in Word's comment pane, saving a `-reviewed.docx` copy.
+
+### /personalize
+
+```
+/personalize <google_drive_folder_url>
+```
+
+Train the reviewer on your personal feedback and past work. Create a Google Drive folder containing feedback documents (performance reviews, coaching notes) and/or commented work products, then run `/personalize` to extract:
+
+- `feedback/themes.md` — recurring legibility themes with DO/DON'T examples
+- `examples/<doc-name>.md` — real reviewer comments from your past work
+
+These personal files stay local (gitignored) and are never committed.
 
 ## What It Checks
 
@@ -41,55 +72,28 @@ The reviewer evaluates documents against principles like:
 
 See `guidelines/common.md` for the full set of principles, and `guidelines/<type>.md` for type-specific criteria.
 
-## Personalization
-
-Out of the box, the reviewer applies general legibility principles. But it works much better when trained on feedback you've actually received.
-
-### Setup
-
-1. Create a Google Drive folder containing:
-   - **Feedback documents** — performance reviews, manager feedback, coaching notes
-   - **Commented work products** — Google Docs you wrote that have reviewer comments from colleagues or managers
-
-2. Run:
-   ```
-   /personalize <google_drive_folder_url>
-   ```
-
-The skill will:
-- Read each document and classify it as feedback or a work product
-- Extract recurring legibility themes from feedback into `feedback/themes.md`
-- Extract reviewer comments from work products into `examples/<doc-name>.md`
-- Show you the classification for confirmation before writing anything
-
-These personal files stay local (gitignored) and are never committed.
-
-### What personalization adds
-
-- **Feedback themes** — patterns from your actual performance reviews (e.g., "always state the bottom line before the methodology," "don't use 'several studies' when you can name them")
-- **Calibration examples** — real comments from real reviewers on your past work, so the tool learns what your reviewers care about and what "good" looks like in your context
-
 ## Project Structure
 
 ```
 legibility-reviewer/
+  SKILL.md                    # /review skill entry point
+  install.sh                  # Installation script
   README.md
-  CLAUDE.md                   # Project instructions for Claude
+  .gitignore
+  commands/
+    personalize.md            # /personalize command (installed to ~/.claude/commands/)
+  scripts/
+    docx_review.py            # .docx annotation script
   guidelines/                 # Shared review criteria (committed)
-    common.md                 # Principles for all document types
+    common.md
     external-report.md
     internal-report.md
     quick-writeup.md
     slack-message.md
   feedback/                   # Personal — gitignored
-    themes.md                 # Your feedback themes with DO/DON'T examples
+    themes.md
   examples/                   # Personal — gitignored
-    <doc-name>.md             # Reviewer comments from specific documents
-  log.md                      # Review iteration log
-  .claude/
-    commands/
-      review.md               # /review slash command
-      personalize.md          # /personalize slash command
+    <doc-name>.md
 ```
 
 ## Privacy
